@@ -23,7 +23,7 @@ styles = [
     {"title": "Pop-Art", "file": "images/pop-art.webp"},
 ]
 
-st.title("TRANSFORMA EL ESTILO DE TU IMAGEN")
+st.header("TRANSFORMA EL ESTILO DE TU IMAGEN")
 
 
 # left_col, right_col = st.columns(2)
