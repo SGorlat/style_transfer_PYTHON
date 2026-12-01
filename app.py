@@ -26,16 +26,13 @@ styles = [
 st.header("TRANSFORMA EL ESTILO DE TU IMAGEN")
 
 
-# left_col, right_col = st.columns(2)
-
-# with left_col:
 image = st.file_uploader("Insertar imagen:", type=["jpg", "png", "webp"])
 if image:
     st.image(image)  # Muestro la imagen cargada
-    image_uploaded = Image.open(image)  # Abro la imagen cargada para procesarla
+    image_uploaded = Image.open(
+        image
+    )  # Abro la imagen cargada para procesarla con PIL y creo un objeto imagen
 
-
-# with right_col:
 
 list_style = st.selectbox(
     "¿Qué estilos deseas aplicarle?",
@@ -56,9 +53,7 @@ if click:
         if list_style == style["title"]:
             style_selected = Image.open(style["file"])
 
-    # Convert to float32 numpy array, add batch dimension, and normalize to range
-
-    # Convertimos las imagenes PIL en array de numeros
+    # Convertimos las imagenes PIL en array de numeros porque es lo que entiende el modelo
     image_uploaded = np.array(image_uploaded)
     style_selected = np.array(style_selected)
 
@@ -75,7 +70,9 @@ if click:
 
     # Aplicamos estilo a la imagen y convertimos el tensor en un array numpy (.numpy())
     outputs = hub_module(tf.constant(image_uploaded), tf.constant(style_selected))
-    stylized_image = outputs[0].numpy()
+    stylized_image = outputs[
+        0
+    ].numpy()  # cogemos el primero (y unico) de la lista y covertimos el tensor en numpy
 
     # Mostramos la imagen con el nuevo estilo aplicado
     st.image(stylized_image)
